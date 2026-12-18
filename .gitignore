@@ -1,11 +1,31 @@
-# Real family recipe data: never commit
+# Secrets and local environment
+.env
+.env.*
+*.ppk
+*.pem
+id_*
+
+# Real personal data: never commit
 local_data/
 
-*.egg-info/
+# Python
 __pycache__/
 *.pyc
+*.egg-info/
 .venv/
+venv/
 .pytest_cache/
+.ruff_cache/
+
+# Logs
+logs/
+*.log
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
 
 # Claude Code: its settings and its notes on this project (kept out of the public repo)
 .claude/

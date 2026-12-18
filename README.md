@@ -2,31 +2,42 @@
 
 [![Tests](https://github.com/davidspurling/recipe-scaler/actions/workflows/tests.yml/badge.svg)](https://github.com/davidspurling/recipe-scaler/actions/workflows/tests.yml)
 
-Python 3.10+ · standard library only · optional
-[ingredient-parser-nlp](https://pypi.org/project/ingredient-parser-nlp/)
-adapter · pytest · ruff · GitHub Actions
-
 Scale recipe ingredients by a multiplier and show the result the way a cook
 would write it: `1/4 cup` halved becomes `2 tbsp`, `1 tsp` times four
 becomes `1 tbsp plus 1 tsp`, and `1 (14.5 oz) can` times 1.5 becomes
 `1 1/2 cans (14.5 oz each)`.
 
+**Built with:** Python 3.10+ (standard library only), an optional adapter
+for [ingredient-parser-nlp](https://pypi.org/project/ingredient-parser-nlp/),
+pytest, ruff and GitHub Actions.
+
+**In use:** written for
+[family-recipes](https://github.com/davidspurling/family-recipes), a Flask
+site for a family's recipe collection, whose recipe pages use it for their
+½× to 3× scale buttons. The rules were tuned on that site's real recipes
+(about 3,800 ingredient lines).
+
+## Why this exists
+
+Scaling a recipe looks like simple multiplication, but the result is often
+something nobody can measure: half of `1/4 cup` is `1/8 cup`, and triple a
+`14.5 oz` can is `43.5 oz`. Some ingredients shouldn't be multiplied at all:
+the oil for greasing the pan stays the same, and doubled salt or cayenne can
+be too much. This package does the arithmetic, then writes each amount the
+way a cook would measure it and flags the ingredients that need a taste.
+
+## What it does
+
 - Works on ingredients that are already split into amount, unit and name.
   It does not parse text itself; an optional adapter for
   [ingredient-parser-nlp](https://pypi.org/project/ingredient-parser-nlp/)
   does that.
-- No dependencies in the core (Python 3.10+).
+- No dependencies in the core.
 - Linear scaling by default, with notes ("taste and adjust" for seasonings,
   a leavener check, half-egg advice). Optional non-linear curves for
   seasonings: `new = old * multiplier ** exponent`.
 - Never raises on odd ingredients: anything it can't scale comes back
   unchanged.
-
-Written for [family-recipes](https://github.com/davidspurling/family-recipes),
-a Flask site for a family's recipe collection: its recipe pages use it for
-their ½× to 3× scale buttons, with a choice of exact or "smart" scaling.
-The rules were tuned on that site's real recipes (about 3,800 ingredient
-lines).
 
 ## Install
 
