@@ -1,0 +1,88 @@
+# recipe-scaler
+
+Scale recipe ingredients by a multiplier and show the result the way a cook
+would write it: `1/4 cup` halved becomes `2 tbsp`, `1 tsp` times four
+becomes `1 tbsp plus 1 tsp`, and `1 (14.5 oz) can` times 1.5 becomes
+`1 1/2 cans (14.5 oz each)`.
+
+- Works on ingredients that are already split into amount, unit and name.
+  It does not parse text itself; an optional adapter for
+  [ingredient-parser-nlp](https://pypi.org/project/ingredient-parser-nlp/)
+  does that.
+- No dependencies in the core (Python 3.10+).
+- Linear scaling by default, with notes ("taste and adjust" for seasonings,
+  a leavener check, half-egg advice). Optional non-linear curves for
+  seasonings: `new = old * multiplier ** exponent`.
+- Never raises on odd ingredients: anything it can't scale comes back
+  unchanged.
+
+## Install
+
+```
+pip install -e .            # core
+pip install -e .[nlp]       # with the ingredient-parser-nlp adapter
+pip install -e .[test]      # with pytest
+```
+
+## Use
+
+With structured ingredients:
+
+```python
+from fractions import Fraction
+from recipe_scaler import Amount, Ingredient, scale_ingredient, format_ingredient
+
+flour = Ingredient(name="all-purpose flour", amounts=[Amount(Fraction(3, 4), "cup")])
+scaled = scale_ingredient(flour, Fraction(1, 2))
+print(format_ingredient(scaled))     # 6 tbsp all-purpose flour
+```
+
+From text, with the adapter:
+
+```python
+from recipe_scaler import scale_ingredient, format_ingredient, SUGGESTED
+from recipe_scaler.adapters.ingredient_parser_nlp import parse
+
+salt = parse("1 tsp kosher salt")
+print(format_ingredient(scale_ingredient(salt, 2)))                       # 2 tsp kosher salt
+print(format_ingredient(scale_ingredient(salt, 2, exponents=SUGGESTED)))  # 1 3/4 tsp kosher salt
+```
+
+Each `ScaledIngredient` also has `notes` (short advice for the cook) and
+`category` (how the ingredient was classified). Pass
+`Ingredient(category=...)` to override the classification.
+
+## Categories and exponents
+
+| Category | Examples | `SUGGESTED` | `RECIPE_SCALE_CHEMIST` |
+|---|---|---|---|
+| salt | salt, garlic salt | 0.80 | 0.80 |
+| dried_spice | cinnamon, black pepper, dried oregano | 0.80 | 0.80 |
+| chili | cayenne, red pepper flakes, hot sauce | 0.75 | 0.75 |
+| fresh_herb | fresh basil, parsley | 1.00 | 0.85 |
+| extract | vanilla, almond extract | 1.00 | 0.90 |
+| leavener | baking powder, baking soda, yeast | 1.00 | 0.90 |
+| liquid | water, broth, wine | 1.00 | 1.00 |
+| fixed | oil "for greasing the pan" | not scaled | not scaled |
+| bulk | everything else | 1.00 | 1.00 |
+
+There is no published standard for these numbers: they are starting
+points, and every adjusted amount carries a "taste and adjust" note.
+`SUGGESTED` was tuned on a real recipe collection: fresh herbs (often a cup
+or more) and extracts gained nothing from a curve.
+
+Exponents only change measured amounts (spoons, weights). Counts such as
+jalapeños, sprigs or jars always scale linearly. Curved amounts are
+estimates, so they round a little more loosely (quarter teaspoons, within
+15%) than exact amounts (within 5%).
+
+## Credits
+
+The exponent model, the class exponents in `RECIPE_SCALE_CHEMIST` and the
+half-egg rounding advice come from
+[recipe-scale-chemist](https://github.com/voronindenis5/recipe-scale-chemist)
+by Denis Voronin (MIT licence). The keyword lists and code here are new.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

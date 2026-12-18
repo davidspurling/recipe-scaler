@@ -1,0 +1,14 @@
+# Real family recipe data: never commit
+local_data/
+
+*.egg-info/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Claude Code: its settings and its notes on this project (kept out of the public repo)
+.claude/
+CLAUDE.md
+BACKLOG.md
+HANDOFF.md
