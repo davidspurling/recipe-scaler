@@ -3,8 +3,7 @@ from fractions import Fraction as F
 import pytest
 
 from recipe_scaler import Amount, Ingredient, classify
-from recipe_scaler.classify import (BULK, CHILI, DRIED_SPICE, EXTRACT, FIXED, FRESH_HERB,
-                                    LEAVENER, LIQUID, SALT)
+from recipe_scaler.classify import BULK, CHILI, DRIED_SPICE, EXTRACT, FIXED, FRESH_HERB, LEAVENER, LIQUID, SALT
 
 
 def ingredient(name, unit=None, purpose=None, comment=None):

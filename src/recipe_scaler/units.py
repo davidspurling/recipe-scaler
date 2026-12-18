@@ -49,7 +49,7 @@ ALIASES = {
     "pkg": "package", "pkgs": "package",
 }
 
-# Count words, singular. Plurals are recognised by normalize_unit.
+# Count words, singular. Plurals are recognized by normalize_unit.
 COUNT_UNITS = {
     "can", "jar", "package", "packet", "envelope", "box", "bag", "bottle", "carton",
     "container", "tub", "tube", "sleeve", "stick", "clove", "slice", "piece", "strip",

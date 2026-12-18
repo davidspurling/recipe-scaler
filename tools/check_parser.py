@@ -59,7 +59,7 @@ def find_flags(text, result):
             flags.append("composite amount")
             continue
         if isinstance(amount.unit, str) and amount.unit != "":
-            flags.append("unit not recognised: " + amount.unit.lower())
+            flags.append("unit not recognized: " + amount.unit.lower())
         if amount.RANGE and re.search(r"\b(pkg|package|can|jar|box|bag)\b", text, re.I):
             flags.append("range next to package word (maybe count-size)")
         if amount.confidence < LOW_CONFIDENCE:
@@ -103,8 +103,8 @@ def main():
             flags = find_flags(text, result)
             for flag in flags:
                 key = flag
-                if flag.startswith("unit not recognised"):
-                    key = "unit not recognised"
+                if flag.startswith("unit not recognized"):
+                    key = "unit not recognized"
                 flag_counts[key] = flag_counts.get(key, 0) + 1
                 examples = flag_examples.setdefault(key, [])
                 if len(examples) < EXAMPLES_PER_FLAG:

@@ -2,11 +2,18 @@ from fractions import Fraction as F
 
 import pytest
 
-from recipe_scaler import (RECIPE_SCALE_CHEMIST, SUGGESTED, Amount, Ingredient, format_amount, format_ingredient,
-                           recipe_notes, scale_ingredient)
+from recipe_scaler import (
+    RECIPE_SCALE_CHEMIST,
+    SUGGESTED,
+    Amount,
+    Ingredient,
+    format_amount,
+    format_ingredient,
+    recipe_notes,
+    scale_ingredient,
+)
 from recipe_scaler.formatting import format_number
-from recipe_scaler.scale import (CURVED_NOTE, EGG_NOTE, FIXED_NOTE, LEAVENER_NOTE,
-                                 SEASONING_NOTE)
+from recipe_scaler.scale import CURVED_NOTE, EGG_NOTE, FIXED_NOTE, LEAVENER_NOTE, SEASONING_NOTE
 
 
 def line(name, quantity, unit=None, multiplier=2, **options):
