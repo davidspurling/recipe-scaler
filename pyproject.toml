@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "recipe-scaler"
-version = "0.1.0"
+version = "0.1.1"
 description = "Scale recipe ingredients with practical cooking rules."
 readme = "README.md"
 license = "MIT"
@@ -13,7 +13,9 @@ requires-python = ">=3.10"
 dependencies = []
 
 [project.optional-dependencies]
-nlp = ["ingredient-parser-nlp>=2.0"]
+# The adapter was tuned on ingredient-parser-nlp 2.10, which needs Python 3.11+.
+# On Python 3.10 the extra installs nothing and the adapter tests skip.
+nlp = ["ingredient-parser-nlp>=2.10; python_version >= '3.11'"]
 test = ["pytest>=8"]
 
 [tool.setuptools.packages.find]

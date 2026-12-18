@@ -43,7 +43,7 @@ way a cook would measure it and flags the ingredients that need a taste.
 
 ```
 pip install -e .            # core
-pip install -e .[nlp]       # with the ingredient-parser-nlp adapter
+pip install -e .[nlp]       # with the ingredient-parser-nlp adapter (Python 3.11+)
 pip install -e .[test]      # with pytest
 ```
 
